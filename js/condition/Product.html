@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+<body>
+    
+    <form class="w-150 m-auto p-10 border rounded-3xl mt-20 border-gray-600 ">
+        <h1 class="text-center font-medium text-3xl ">Product form</h1>
+       
+        <div class="grid grid-cols-2 gap-2 mt-5">
+            <div class="">
+                 <label class="text-xl font-medium">Code</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="code">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">Name</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="name">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">Price</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="price">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">brand</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="brand">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">Category</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="category">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">Quantity</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="number" id="qty">
+            </div>
+
+        </div>
+            <div class="mt-2">
+                 <label class="text-xl font-medium">Product Image</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="img">
+            </div>
+             
+        
+        <button type="button" class="w-full p-1 mt-4 bg-blue-800 text-red-50 text-2xl font-medium border rounded-3xl " onclick="Product()">Submit</button>
+
+        
+    </form>
+
+
+    
+    <div class="w-300 border m-auto mt-10">
+            <table class="w-full">
+                <tr>
+                    <th colspan="10" class="text-2xl p-2">Product List</th>
+                </tr>
+                <tr class="border text-xl">
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Discount</th>
+                    <th>Total Price</th>
+                    <th>Payment</th>
+                </tr>
+
+                <tbody class="border" id="result" >
+                    
+                </tbody>
+            </table>
+        </div>
+
+    <script>
+        function Product(){
+            let price = Number(document.getElementById("price").value);
+            let qty = Number(document.getElementById("qty").value);
+            let name = document.getElementById("name").value;
+            let brand = document.getElementById("brand").value;
+            let category = document.getElementById("category").value;
+            let code = document.getElementById("code").value;
+            let img = document.getElementById("img").value;
+            let dis;
+
+            let total = qty * price;
+
+            if(total <= 10){
+                dis = 10;
+            }else if(total <= 20){
+                dis = 20;''
+            }else if(total <= 30){
+                dis = 30;
+            }else if(total <= 40){
+                dis = 40;
+            }else{
+                dis = 50;
+            }
+
+            let pay = total - (total * dis)/100;
+
+            document.getElementById("result").innerHTML += `
+            <tr class="border">
+                        <th>${code}</th>
+                        <th>${name}</th>
+                        <th class="w-20 h-20 overflow-hidden"><img class="w-full h-full object-cover" src=${img} alt=""></th>
+                        <th>${brand}</th>
+                        <th>${category}</th>
+                        <th>${price}</th>
+                        <th>${qty}</th>
+                        <th>${dis}</th>
+                        <th>${total}</th>
+                        <th>${pay}</th>
+             </tr>
+            `;
+            
+            document.getElementById("price").value = "";
+            document.getElementById("qty").value = "";
+            document.getElementById("name").value = "";
+            document.getElementById("brand").value ="";
+            document.getElementById("category").value = "";
+            document.getElementById("code").value = "";
+            document.getElementById("img").value = "";
+        }
+    </script>
+</body>
+</html>

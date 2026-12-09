@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+        let id;
+        let brand;
+        let category;
+        let name;
+        let stock;
+        let quantity;
+        let price;
+        let dis;
+        let tax;
+        let total_price;
+        let payment;
+
+        id = prompt("Enter ID   : ");
+        name = prompt("Enter Name  : ");
+        price = Number(prompt("Enter Price : "));
+        quantity = Number(prompt("Enter Quantity : "));
+        brand = prompt("Enter Brand : ");
+        category = prompt("Enter Category : ");
+        stock = prompt("Enter Stock : ");
+        dis = Number(prompt("Enter Discound  : "));
+        tax = Number(prompt("Enter Tax : "));
+
+        total_price = quantity * price;
+        payment = total_price - (total_price * dis) / 100;
+        let total_payment = payment + (payment * tax)/100;
+
+        document.write("ID : "+id+"<br/>");
+        document.write("Name : "+name+"<br/>");
+
+
+
+        Number, Array, Function, Object, String
+
+    </script>
+</body>
+</html>
