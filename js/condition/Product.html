@@ -8,7 +8,7 @@
 </head>
 <body>
     
-    <form class="w-150 m-auto p-10 border rounded-3xl mt-20 border-gray-600 ">
+    <form class="w-150  m-auto p-10 border rounded-3xl mt-20 border-gray-600 ">
         <h1 class="text-center font-medium text-3xl ">Product form</h1>
        
         <div class="grid grid-cols-2 gap-2 mt-5">
@@ -51,7 +51,7 @@
 
 
     
-    <div class="w-300 border m-auto mt-10">
+    <div class="w-300 border m-auto h-100 mt-10">
             <table class="w-full">
                 <tr>
                     <th colspan="10" class="text-2xl p-2">Product List</th>
@@ -66,16 +66,23 @@
                     <th>Quantity</th>
                     <th>Discount</th>
                     <th>Total Price</th>
-                    <th>Payment</th>
+                    
                 </tr>
 
                 <tbody class="border" id="result" >
                     
                 </tbody>
+                   <tr>
+                        <td colspan="9" class="text-2xl">Total Payment : </td>
+                        <th class="text-2xl">$<span id="payment"></span></th>
+                    </tr>
             </table>
         </div>
 
     <script>
+
+        let payment = 0;
+        let id = 0;
         function Product(){
             let price = Number(document.getElementById("price").value);
             let qty = Number(document.getElementById("qty").value);
@@ -100,8 +107,12 @@
                 dis = 50;
             }
 
+            id+=1;
             let pay = total - (total * dis)/100;
+            
+            payment += pay;
 
+            document.getElementById("payment").innerHTML = payment;
             document.getElementById("result").innerHTML += `
             <tr class="border">
                         <th>${code}</th>
@@ -109,11 +120,11 @@
                         <th class="w-20 h-20 overflow-hidden"><img class="w-full h-full object-cover" src=${img} alt=""></th>
                         <th>${brand}</th>
                         <th>${category}</th>
-                        <th>${price}</th>
+                        <th>$${price}</th>
                         <th>${qty}</th>
-                        <th>${dis}</th>
-                        <th>${total}</th>
-                        <th>${pay}</th>
+                        <th>${dis}%</th>
+                        <th>$${total}</th>
+                        <th>$${pay}</th>
              </tr>
             `;
             
