@@ -4,18 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="/src/output.css">
   </head>
   <body class="bg-black">
-    <select id="categoryFilter">
-      <option value="All">All Cars</option>
-      <option value="Supercar">Supercar</option>
-      <option value="Hypercar">Hypercar</option>
-      <option value="SUV">SUV</option>
-      <option value="Super Sport">Super Sport</option>
-    </select>
-
+   
+  
     <div class="m-auto w-7xl ">
+      <h1 class="text-white text-3xl font-bold italic">Select Brand</h1>
+      <div class="gap-3 mt-3 mb-5 flex">
+
+    <button type="button" data-category="All" class="p-2 px-5 text-2xl text-white bg-red-600 rounded-2xl font-medium border-white shadow-lg focus:border-2 italicc">
+        All
+    </button>
+
+    <button type="button" data-category="Supercar" class="px-5 text-white bg-gray-800 text-2xl font-medium rounded-2xl border-white shadow-lg italic focus:border-2">
+        Supercar
+    </button>
+
+    <button type="button" data-category="Hypercar" class="px-5 text-white bg-gray-800 text-2xl font-medium rounded-2xl border-white shadow-lg italic focus:border-2">
+        Hypercar
+    </button>
+
+    <button type="button" data-category="SUV" class="px-5 text-white bg-gray-800 text-2xl font-medium rounded-2xl border-white shadow-lg italic focus:border-2">
+        SUV
+    </button>
+
+    <button type="button" data-category="Super Sport" class="px-5 text-white bg-gray-800 text-2xl font-medium rounded-2xl border-white shadow-lg italic focus:border-2">
+        Super Sport
+    </button>
+
+</div>
         <div
       id="container"
       class="grid gap-6 gagrid-cols-1 md:grid-cols-2 lg:grid-cols-3"

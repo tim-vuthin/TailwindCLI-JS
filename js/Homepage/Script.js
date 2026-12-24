@@ -1,10 +1,39 @@
 
+
 const ProductContainer = document.getElementById("container");
 
-const Categoryfilter = document.getElementById("categoryFilter");
+
+const CategoryButtons = document.querySelectorAll("[data-category]");
+const BrandButtons = document.querySelectorAll("[data-brand]");
+
+let selectedCategory = "All";
+let selectedBrand = "All";
+
+
+CategoryButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        selectedCategory = this.dataset.category;
+
+        FilterProduct();
+
+    });
+
+});
+BrandButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        selectedBrand= this.dataset.brand;
+
+        FilterProduct();
+
+    });
+
+});
 
 let card = "";
-
 function DisplayProduct(products) {
 
     ProductContainer.innerHTML = "";
@@ -86,26 +115,31 @@ function DisplayProduct(products) {
 
 }
 
-// Category Filter
-Categoryfilter.addEventListener("change", function () {
 
-    const selectCategory = this.value;
+function FilterProduct() {
+    const selectCategory = selectedCategory;
+    const selectBrand = selectedBrand;
 
-    if (selectCategory === "All") {
 
-        DisplayProduct(Products);
 
-    } else {
+    const filterProduct = Products.filter((product) => {
 
-        const filterProduct = Products.filter(product =>
-            product.category === selectCategory
-        );
+        const Category =
+            selectCategory === "All" ||
+            product.category === selectCategory;
 
-        DisplayProduct(filterProduct);
+        const Brand =
+            selectBrand === "All" ||
+            product.brand === selectBrand;
 
-    }
+        return Brand && Category;
 
-});
+    });
+
+    DisplayProduct(filterProduct);
+}
+
+DisplayProduct(Products);
 
 // Add To Cart
 function AddToCart(id) {
@@ -117,4 +151,6 @@ function AddToCart(id) {
 }
 
 // Display all products when page loads
-DisplayProduct(Products);
+
+
+
